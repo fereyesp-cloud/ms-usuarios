@@ -148,7 +148,12 @@ for attempt in $(seq 1 60); do
 done
 if [[ "$healthy" != true ]]; then
   echo "ms-usuarios health check failed: /api/usuarios did not return a JSON list." >&2
-  docker logs --tail 50 "$container" >&2 || true
+  echo "----- Errores encontrados en el log de $container -----" >&2
+  docker logs "$container" 2>&1 \
+    | grep -E "ERROR|Caused by|ORA-[0-9]+|Exception:|APPLICATION FAILED" \
+    | grep -v "DEBUG" | tail -n 25 >&2 || true
+  echo "----- Últimas 15 líneas -----" >&2
+  docker logs --tail 15 "$container" >&2 || true
   exit 1
 fi
 
