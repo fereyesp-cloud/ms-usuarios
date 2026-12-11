@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Secretos y wallet (nunca a Git) ###
+.env
+*.env
+Wallet_*/
+wallet/
+*.zip
