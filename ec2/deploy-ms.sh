@@ -139,8 +139,8 @@ env_file=""
 
 healthy=false
 for attempt in $(seq 1 60); do
-  if curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8081/api/usuarios \
-    | python3 -c 'import json,sys; data=json.load(sys.stdin); assert isinstance(data,list)'; then
+  if curl --fail --silent --max-time 10 http://127.0.0.1:8081/api/usuarios \
+    | python3 -c 'import json,sys; data=json.load(sys.stdin); assert isinstance(data,list)' 2>/dev/null; then
     healthy=true
     break
   fi
