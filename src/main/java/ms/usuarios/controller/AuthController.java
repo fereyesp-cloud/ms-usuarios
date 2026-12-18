@@ -10,7 +10,8 @@ import ms.usuarios.service.UsuarioService;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "*")
+// Solo para desarrollo local (ng serve). En AWS el front y la API comparten origen vía Nginx.
+@CrossOrigin(origins = "http://localhost:4200")
 public class AuthController {
 
     private final UsuarioService usuarioService;

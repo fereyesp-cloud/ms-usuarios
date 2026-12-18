@@ -38,3 +38,7 @@ build/
 Wallet_*/
 wallet/
 *.zip
+
+### SonarQube (cache local del análisis) ###
+.sonar/
+.scannerwork/
